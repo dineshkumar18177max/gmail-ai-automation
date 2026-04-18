@@ -1,0 +1,141 @@
+{
+	"info": {
+		"_postman_id": "a90bc1e9-4f7f-4f7d-8153-f72534a62586",
+		"name": "Gmail AI Integration",
+		"description": "API collection for the FastAPI Gmail AI Integration Service.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Login (Browser Flow)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Starts the Google OAuth2 flow. This should ideally be visited in a web browser to grant consent."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Emails",
+			"item": [
+				{
+					"name": "Fetch Emails",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_email\": \"your-email@gmail.com\",\n    \"max_results\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/emails/fetch",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"emails",
+								"fetch"
+							]
+						},
+						"description": "Fetches unread emails and queues them for AI processing."
+					},
+					"response": []
+				},
+				{
+					"name": "Process Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email_id\": \"123456789abcde\",\n    \"user_email\": \"your-email@gmail.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/emails/process",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"emails",
+								"process"
+							]
+						},
+						"description": "Manually queues a specific email for AI processing."
+					},
+					"response": []
+				},
+				{
+					"name": "Auto Reply",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email_id\": \"123456789abcde\",\n    \"user_email\": \"your-email@gmail.com\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/emails/reply",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"emails",
+								"reply"
+							]
+						},
+						"description": "Creates a draft reply in Gmail using the AI-generated draft text."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000"
+		}
+	]
+}
